@@ -4,14 +4,14 @@ public class Tentativa {
     
     private int id;
     private String nome;
-    private long data_inicio;
+    private String data_inicio;
     private double nota_final;
     private Usuario usuario;
     
     public Tentativa() {
     }
 
-    public Tentativa(int id, String nome, long data_inicio, double nota_final, Usuario usuario) {
+    public Tentativa(int id, String nome, String data_inicio, double nota_final, Usuario usuario) {
         this.id = id;
         this.nome = nome;
         this.data_inicio = data_inicio;
@@ -31,7 +31,7 @@ public class Tentativa {
     public void setNome(String nome) {
         this.nome = nome;
     }
-    public long getData_inicio() {
+    public String getData_inicio() {
         return data_inicio;
     }
     public void setData_inicio(String data_inicio) {
@@ -50,7 +50,7 @@ public class Tentativa {
         this.usuario = usuario;
     }
 
-    public void setData_inicio(String data_inicio2) {
+    public void setData_inicio1(String data_inicio2) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'setData_inicio'");
     }

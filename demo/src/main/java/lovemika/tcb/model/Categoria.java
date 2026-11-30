@@ -24,4 +24,9 @@ public class Categoria {
     public void setNome(String nome) {
         this.nome = nome;
     }
+
+    public void setCategoria(Categoria categoria) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setCategoria'");
+    }
 }

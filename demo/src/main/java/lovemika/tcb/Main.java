@@ -103,7 +103,7 @@ public class Main {
             System.out.println("\n--- LISTA DE RESPOSTAS ---");
             List<Resposta> respostas = respostaDAO.listar();
             for (Resposta r : respostas) {
-                System.out.println("Resposta " + r.getId() + " | Escolhida: " + r.getOpcaoEscolhida() + " | Acertou: " + r.isAcertou());
+                System.out.println("Resposta " + r.getId() + " | Escolhida: " + r.getOpcao_escolhida() + " | Acertou: " + r.getAcertou());
             }
 
         } catch (SQLException ex) {

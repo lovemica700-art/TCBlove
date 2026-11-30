@@ -8,7 +8,7 @@ import java.sql.SQLException;
 public class Conexao {
     
     
-    private static String url = "jdbc:/mysql://localhost:3306:loja";
+    private static String url = "jdbc:mysql://localhost:3306/tcb_quiz";
     private static String user = "aluno";
     private static String password = "aluno";
     
