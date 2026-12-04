@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import lovemika.tcb.model.Tentativa;
@@ -11,26 +12,34 @@ import lovemika.tcb.model.Usuario;
 
 public class TentativaDAO {
 
-    public void inserir(Tentativa tentativa) throws SQLException {
-        String sql = "INSERT INTO TENTATIVA(id_tentativa, data_inicio, nota_final, id_usuario) VALUES (?, ?, ?, ?);";
+    public int inserir(Tentativa tentativa) throws SQLException {
+        String sql = "INSERT INTO TENTATIVA(data_inicio, nota_final, id_usuario) VALUES (?, ?, ?);";
         Connection conexao = null;
         PreparedStatement stmt = null;
+        ResultSet rs = null;
+        int idGerado = -1;
 
         try {
             conexao = Conexao.conectar();
-            stmt = conexao.prepareStatement(sql);
-            stmt.setInt(1, tentativa.getId());
-            stmt.setString(2, tentativa.getData_inicio());
-            stmt.setDouble(3, tentativa.getNota_final());
-            stmt.setInt(4, tentativa.getUsuario().getId());
+            stmt = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            stmt.setString(1, tentativa.getData_inicio());
+            stmt.setDouble(2, tentativa.getNota_final());
+            stmt.setInt(3, tentativa.getUsuario().getId());
             stmt.executeUpdate();
-            System.out.println("Tentativa inserida com sucesso!");
+
+            rs = stmt.getGeneratedKeys();
+            if (rs.next()) {
+                idGerado = rs.getInt(1);
+                tentativa.setId(idGerado);
+            }
         } catch (SQLException ex) {
             System.out.println("Erro ao inserir tentativa: " + ex.getMessage());
         } finally {
+            if (rs != null) rs.close();
             if (stmt != null) stmt.close();
             if (conexao != null) conexao.close();
         }
+        return idGerado;
     }
 
     public List<Tentativa> listar() throws SQLException {
@@ -64,5 +73,49 @@ public class TentativaDAO {
             if (conexao != null) conexao.close();
         }
         return tentativas;
+    }
+
+    public void alterar(Tentativa tentativa) throws SQLException {
+        String sql = "UPDATE TENTATIVA SET data_inicio = ?, nota_final = ?, id_usuario = ? WHERE id_tentativa = ?;";
+        Connection conexao = null;
+        PreparedStatement stmt = null;
+
+        try {
+            conexao = Conexao.conectar();
+            stmt = conexao.prepareStatement(sql);
+            stmt.setString(1, tentativa.getData_inicio());
+            stmt.setDouble(2, tentativa.getNota_final());
+            stmt.setInt(3, tentativa.getUsuario().getId());
+            stmt.setInt(4, tentativa.getId());
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Erro ao alterar tentativa: " + ex.getMessage());
+        } finally {
+            if (stmt != null) stmt.close();
+            if (conexao != null) conexao.close();
+        }
+    }
+
+    public void excluir(int id) throws SQLException {
+        String sql = "DELETE FROM TENTATIVA WHERE id_tentativa = ?;";
+        Connection conexao = null;
+        PreparedStatement stmt = null;
+
+        try {
+            conexao = Conexao.conectar();
+            stmt = conexao.prepareStatement(sql);
+            stmt.setInt(1, id);
+            int linhas = stmt.executeUpdate();
+            if (linhas > 0) {
+                System.out.println("Tentativa (e suas respostas) excluída com sucesso!");
+            } else {
+                System.out.println("Tentativa não encontrada.");
+            }
+        } catch (SQLException ex) {
+            System.out.println("Erro ao excluir tentativa: " + ex.getMessage());
+        } finally {
+            if (stmt != null) stmt.close();
+            if (conexao != null) conexao.close();
+        }
     }
 }
