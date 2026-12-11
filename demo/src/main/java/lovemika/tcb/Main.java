@@ -42,6 +42,7 @@ public class Main {
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opção: ");
 
+            //numeros corespondentes au menu inicial
             try {
                 opcao = Integer.parseInt(scanner.nextLine());
 
@@ -61,6 +62,8 @@ public class Main {
                     default:
                         System.out.println("Opção inválida!");
                 }
+
+                // verificação das informações tipo ver se está escolhendo a coisa certa
             } catch (NumberFormatException e) {
                 System.out.println("Entrada inválida! Digite apenas números.");
             } catch (SQLException e) {
@@ -69,6 +72,7 @@ public class Main {
         }
     }
 
+    // coisa LINDAAA tipo é onde vc loga
     // ==================== LOGIN MANUAL ====================
     private static void realizarLogin() throws SQLException {
         System.out.println("\n--- LOGIN ---");
@@ -87,11 +91,13 @@ public class Main {
             }
         }
 
+        // verificação do login
         if (usuarioLogado == null) {
             System.out.println("E-mail ou senha incorretos! Tente novamente.");
             return;
         }
 
+        //login do professor ou do aluno 
         System.out.println("\nLogin realizado! Bem-vindo(a), " + usuarioLogado.getNome() + "!");
         if (usuarioLogado.getTipo_perfil().equalsIgnoreCase("Professor")) {
             menuProfessor(usuarioLogado);
@@ -101,6 +107,7 @@ public class Main {
         // Quando sair de menuProfessor ou menuAluno, usuarioLogado deixa de existir e volta deslogado!
     }
 
+    // vc quer ser professor ou aluno
     // ==================== CRUD DE USUÁRIOS (RF01) ====================
     private static void cadastrarUsuario() throws SQLException {
         System.out.println("\n--- CADASTRO DE USUÁRIO ---");
@@ -118,6 +125,7 @@ public class Main {
         usuarioDAO.inserir(novoUsuario);
     }
 
+    // escolhe 3 e vc verá quem já está logado MENU 
     private static void gerenciarUsuarios() throws SQLException {
         System.out.println("\n--- USUÁRIOS CADASTRADOS ---");
         List<Usuario> lista = usuarioDAO.listar();
@@ -353,6 +361,7 @@ public class Main {
         }
     }
 
+    // QUE TAL escolher qual que vamos responder alunos!!!
     private static void iniciarQuiz(Usuario aluno) throws SQLException {
         List<Pergunta> todasPerguntas = perguntaDAO.listar();
         if (todasPerguntas.isEmpty()) {
@@ -392,11 +401,13 @@ public class Main {
 
         Collections.shuffle(selecionadas);
 
+        //escolha quantas vc quer responder 
         System.out.print("Quantas questões deseja responder? (Disponíveis: " + selecionadas.size() + "): ");
         int qtd = Integer.parseInt(scanner.nextLine());
         if (qtd <= 0) qtd = 1;
         if (qtd > selecionadas.size()) qtd = selecionadas.size();
 
+        //hjistorico BUNITIMMM
         String dataAtual = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         Tentativa tentativa = new Tentativa();
         tentativa.setData_inicio(dataAtual);
@@ -409,6 +420,7 @@ public class Main {
 
         int acertos = 0;
 
+        // que tal dica heinn
         for (int i = 0; i < qtd; i++) {
             Pergunta p = selecionadas.get(i);
             System.out.println("\nQuestão " + (i + 1) + "/" + qtd + " [" + p.getDificuldade() + "]");
@@ -429,6 +441,7 @@ public class Main {
             String respostaAluno = scanner.nextLine();
             boolean acertou = respostaAluno.trim().equalsIgnoreCase(p.getOpcao_correta().trim());
 
+            //sabe então gaste e acerteee
             if (!acertou && aluno.getPontos() >= 10) {
                 System.out.print("Incorreto! Gastar 10 pontos para uma segunda chance? (S/N): ");
                 if (scanner.nextLine().equalsIgnoreCase("S")) {
@@ -440,6 +453,7 @@ public class Main {
                 }
             }
 
+            // acertou ganhouu
             if (acertou) {
                 System.out.println("Correto! (+10 pontos)");
                 acertos++;
@@ -453,16 +467,19 @@ public class Main {
             respostaDAO.inserir(r);
         }
 
+        // contabilização dos pontos
         double notaFinal = ((double) acertos / qtd) * 10.0;
         tentativa.setNota_final(notaFinal);
         tentativaDAO.alterar(tentativa);
 
+        //que tal mostrar do que foi capaz
         System.out.println("\n==========================================");
         System.out.printf("QUIZ FINALIZADO! Acertos: %d/%d | Nota Final: %.2f\n", acertos, qtd, notaFinal);
         System.out.println("Saldo de pontos atualizado: " + aluno.getPontos());
         System.out.println("==========================================");
     }
 
+    
     private static void consultarHistorico(Usuario aluno) throws SQLException {
         System.out.println("\n--- HISTÓRICO DE TENTATIVAS ---");
         List<Tentativa> todas = tentativaDAO.listar();
